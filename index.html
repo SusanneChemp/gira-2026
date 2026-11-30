@@ -78,6 +78,7 @@ background-image:linear-gradient(90deg,transparent 49.7%,rgba(60,40,30,.10) 50%,
 .p-press{margin:0;font-style:italic;font-size:16px}
 .p-press cite{display:block;font-style:normal;font-weight:700;font-size:14px;margin-top:2px}
 .p-crew{font-size:15px;font-weight:600}
+.p-tag{font-family:Anton,Impact,sans-serif;font-size:26px;line-height:1.1;color:var(--red);text-transform:uppercase;padding:18px 24px 0}
 .p-foot{padding:16px 24px 0;font-size:11px;color:#7a6f66}
 .pass{height:100%;border-radius:14px;background:linear-gradient(160deg,#2b1c36,#140c1a);border:1px solid #4a3658;box-shadow:0 30px 50px -10px rgba(0,0,0,.6);padding:26px 24px;display:flex;flex-direction:column;gap:12px;overflow:auto;color:var(--ink)}
 .hole{width:64px;height:12px;border-radius:8px;background:var(--bg);box-shadow:inset 0 2px 4px rgba(0,0,0,.6);margin:0 auto 6px}
@@ -105,6 +106,7 @@ background-image:linear-gradient(90deg,transparent 49.7%,rgba(60,40,30,.10) 50%,
 .chip:active{transform:translateY(3px);box-shadow:0 1px 0 #0f0913}
 .chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--pink);font-weight:700;transform:translateY(3px);box-shadow:0 1px 0 #8f2017,0 0 18px rgba(255,77,61,.35)}
 .chip[aria-pressed=true]::before{content:"\2713  "}
+.chip.morebtn{border-style:dashed;color:var(--muted);box-shadow:none}
 .chip .x{margin-left:8px}
 .add{display:flex;gap:10px;margin-top:20px}
 .add input{flex:1}
@@ -234,9 +236,9 @@ hello:n=>n?n+', eres una <em>rockstar</em>.':'Eres una <em>rockstar</em>.',proof
 nFirst:n=>n===1?'primera vez en un año.':'primeras veces en un año.',
 cnt:n=>n>=5?'Esto no fue un año, fue una gira mundial con todas las entradas vendidas.':n>=2?'Cada una te sacó de tu zona cómoda, y volviste con algo nuevo.':n===1?'Basta una primera vez para cambiar el rumbo.':'Este año tocaba aguantar y seguir adelante. Eso también es una gira, y de las duras.',
 custom:'Esta la has añadido tú. Seguro que tiene historia.',
-pressT:'El público dice',pressY:w=>'Hay gente a la que le va mejor porque se cruzó contigo. '+w+' es una de ellas.',someone:'Esa persona',pressW:w=>'Gracias a ti, '+w+' dio un paso. Eso no sale en ninguna factura, pero cuenta.',pressN:'Seguro que alguien habla bien de ti cuando no estás.',pressNote:'Puede que hoy no se te ocurra nadie. Apuesta a que alguien sí se acuerda de ti.',
+pressT:'El público dice',pressY:w=>'Hay gente a la que le va mejor porque se cruzó contigo. '+w+' es una de ellas.',someone:'Esa persona',pressW:w=>'Gracias a ti, '+w+' dio un paso. Eso no sale en ninguna factura, pero cuenta.',pressN:'Seguro que alguien habla bien de ti cuando no estás.',pressNote:'Puede que hoy no se te ocurra nadie. Apuesta a que alguien sí se acuerda de ti.',quotes:[['¡Otra! ¡Otra! ¡Otra!','El público'],['Pies, ¿para qué los quiero si tengo alas para volar?','Frida Kahlo'],['Si pudiste con 2026, 2027 no sabe lo que le espera.','El público']],
 crewT:'Tu crew',crewNet:'No lo haces sola, y eso es parte de tu fuerza.',crewRest:'Y sí, parar también es parte de la gira. Sin descanso no hay segundo concierto.',crewBase:'Saber qué te sostiene es medio camino andado.',crewNone:'Este año has tirado mucho de ti misma. En 2027, déjate ayudar un poco más.',
-hideT:'Por qué una rockstar no se esconde',hideP:'Porque todo esto pasó de verdad, aunque no lo hayas publicado. Porque alguien ahí fuera necesita justo lo que tú sabes. En 2027: menos esconderse y más cartel.',
+hideT:'Por qué una rockstar no se esconde',hideP:'Porque todo esto pasó de verdad, aunque no lo hayas publicado. Porque cada mujer que te ve atreverte se atreve un poco más. Ser emprendedora cuesta, y merece la pena: este cartel es la prueba. Guárdalo para los días malos. En 2027: menos esconderse y más cartel.',tag:'Mira lo lejos que has llegado.',showMore:n=>'+ '+n+' más',
 pass:'BACKSTAGE · ACCESO TOTAL',valid:'Válido para toda la gira 2027',passLine:'Para los días en que dudes de ti: dale la vuelta y vuelve a mirar el cartel.',flip:'Darle la vuelta',flipNote:'Toca el cartel para darle la vuelta.',saved:'Guardado.',copied:'Texto copiado.',ovImg:'Mantén pulsada la imagen para guardarla, o haz una captura de pantalla.',ovTxt:'Copia el texto desde aquí.',making:'Imprimiendo tu cartel…',
 copyHead:n=>(n?n+' · ':'')+'Mi gira 2026',copyFoot:'Hecho con el regalo de Navidad de Susanne Drews, Educadora de IA.'},
 en:{introTitle:'2026: you <em>rocked</em> it.',introLead:'Three questions, two minutes, and proof that you were a rockstar this year. At the end you get the poster of your 2026 tour.',nameLabel:'Your first name (optional)',start:'Let’s go',privacy:'Your answers stay on your device. Nothing is stored or sent anywhere.',gift:'A Christmas gift from Susanne Drews, AI Educator.',step:'Question {n} of 3',q1:'What did you do for the <em>first time</em> this year?',q1h:'Tick everything that fits. Small things count too.',otherFirst:'Another first…',add:'Add',back:'Back',next:'Next',q2:'Who did you <em>help</em> understand something, or dare to try?',q2h:'Think of one person and something they told you.',whoL:'Who?',whoPh:'Ana, a client',saidL:'What did they say, or what changed thanks to you?',saidPh:'I finally understand my numbers.',skip2:'No one comes to mind right now',q3:'When everything wobbles, what keeps you <em>going</em>?',q3h:'Your tour crew. Tick everything that helps.',otherCrew:'Something else…',finish:'Show my poster',save:'Save poster',copy:'Copy text',edit:'Edit answers',restart:'Start over',close:'Close',sample:'Example',
@@ -244,40 +246,51 @@ hello:n=>n?n+', you’re a <em>rockstar</em>.':'You’re a <em>rockstar</em>.',p
 nFirst:n=>n===1?'first time in one year.':'first times in one year.',
 cnt:n=>n>=5?'That wasn’t a year, that was a sold-out world tour.':n>=2?'Each one pulled you out of your comfort zone, and you came back with something new.':n===1?'One first time is enough to change direction.':'This year was about holding on and keeping going. That’s a tour too, and a tough one.',
 custom:'You added this one yourself. Bet there’s a story behind it.',
-pressT:'The crowd says',pressY:w=>'Some people are doing better because they crossed paths with you. '+w+' is one of them.',someone:'That person',pressW:w=>'Thanks to you, '+w+' took a step forward. It won’t show up on an invoice, but it counts.',pressN:'Someone is saying good things about you right now.',pressNote:'Maybe no one comes to mind today. Odds are someone remembers you.',
+pressT:'The crowd says',pressY:w=>'Some people are doing better because they crossed paths with you. '+w+' is one of them.',someone:'That person',pressW:w=>'Thanks to you, '+w+' took a step forward. It won’t show up on an invoice, but it counts.',pressN:'Someone is saying good things about you right now.',pressNote:'Maybe no one comes to mind today. Odds are someone remembers you.',quotes:[['Encore! Encore! Encore!','The crowd'],['Feet, what do I need you for when I have wings to fly?','Frida Kahlo'],['If you handled 2026, 2027 has no idea what’s coming.','The crowd']],
 crewT:'Your crew',crewNet:'You’re not doing this alone, and that’s part of your strength.',crewRest:'And yes, stopping is part of the tour too. No rest, no second show.',crewBase:'Knowing what holds you up is half the battle.',crewNone:'You carried a lot by yourself this year. In 2027, let people help a little more.',
-hideT:'Why rockstars don’t hide',hideP:'Because all of this really happened, even if you never posted about it. Because someone out there needs exactly what you know. In 2027: less hiding, more poster.',
+hideT:'Why rockstars don’t hide',hideP:'Because all of this really happened, even if you never posted about it. Because every woman who sees you dare dares a little more herself. Running your own business is hard, and it’s worth it: this poster is the proof. Keep it for the bad days. In 2027: less hiding, more poster.',tag:'Look how far you’ve come.',showMore:n=>'+ '+n+' more',
 pass:'BACKSTAGE · ALL ACCESS',valid:'Valid for the whole 2027 tour',passLine:'For the days you doubt yourself: flip it over and look at the poster again.',flip:'Flip it',flipNote:'Tap the poster to flip it.',saved:'Saved.',copied:'Text copied.',ovImg:'Press and hold the image to save it, or take a screenshot.',ovTxt:'Copy the text from here.',making:'Printing your poster…',
 copyHead:n=>(n?n+' · ':'')+'My 2026 tour',copyFoot:'Made with a Christmas gift from Susanne Drews, AI Educator.'}};
 
 const GROUPS={seen:['Que te vean','Being seen'],money:['Clientes y dinero','Clients & money'],biz:['Tu negocio','Your business'],you:['Tú','You']};
 const FIRST=[
 ['charla','seen','Dar una charla, un taller o una ponencia','Dar una charla','Te subiste a un escenario con los nervios incluidos. Eso cuenta doble.','Give a talk, workshop or presentation','Gave a talk','You got on stage, nerves included. That counts double.'],
-['prensa','seen','Salir en prensa, una revista o un podcast','Salir en prensa','Alguien pensó que tu historia merecía ser contada, y tenía razón.','Get featured in the press, a magazine or a podcast','Got featured','Someone thought your story was worth telling, and they were right.'],
 ['cara','seen','Dar la cara en redes o en vídeo','Dar la cara en redes','Diste la cara. Literalmente.','Show my face on social media or video','Showed my face online','You showed up. Literally, face and all.'],
 ['evento','seen','Ir sola a un evento sin conocer a nadie','Ir sola a un evento','Entraste sin conocer a nadie y saliste con contactos.','Go alone to an event where I knew no one','Went solo to an event','You walked in knowing no one and walked out with contacts.'],
+['prensa','seen','Salir en prensa, una revista o un podcast','Salir en prensa','Alguien pensó que tu historia merecía ser contada, y tenía razón.','Get featured in the press, a magazine or a podcast','Got featured','Someone thought your story was worth telling, and they were right.'],
 ['premio','seen','Presentarme a un premio','Optar a un premio','Dijiste en voz alta que lo que haces merece reconocimiento.','Apply for an award','Applied for an award','You said out loud that your work deserves recognition.'],
 ['grande','money','Conseguir un cliente grande','Un cliente grande','Alguien grande apostó por ti, y tenía buenas razones.','Land a big client','Landed a big client','Someone big bet on you, and they had good reasons.'],
 ['tarifas','money','Subir mis tarifas','Subir tarifas','Tu trabajo vale lo que cobras, y ahora por fin lo cobras.','Raise my rates','Raised my rates','Your work is worth what you charge, and now you finally charge it.'],
+['mejormes','money','Tener mi mejor mes hasta ahora','Mi mejor mes','Ese mes te enseñó de lo que eres capaz. Guárdalo para los meses flojos.','Have my best month so far','My best month ever','That month showed you what you can do. Keep it for the slow ones.'],
 ['no','money','Decir que no a un cliente o un proyecto','Decir que no','Cada no te dejó sitio para un sí mejor.','Say no to a client or project','Said no','Every no made room for a better yes.'],
+['negociar','money','Negociar sin rebajar mi precio','Negociar sin rebajarme','Defendiste tu valor en voz alta, y no pasó nada malo.','Negotiate without dropping my price','Held my price','You defended your value out loud, and nothing bad happened.'],
+['recomienda','money','Que me recomienden sin pedirlo','Me recomendaron','Ya hay gente que habla de tu trabajo cuando tú no estás.','Get recommended without asking','Got recommended','People talk about your work when you’re not in the room.'],
+['firmar','money','Firmar un contrato que me daba vértigo','Firmar a lo grande','Te temblaba el pulso y firmaste igual.','Sign a contract that made me dizzy','Signed the big one','Your hand was shaking and you signed anyway.'],
+['dinero','money','Hablar de dinero sin pedir perdón','Hablar de dinero','El dinero dejó de ser tabú en tu boca.','Talk about money without apologising','Talked money, no sorry','Money stopped being a taboo word for you.'],
+['despedir','money','Despedir a un cliente que no me convenía','Despedir a un cliente','Elegiste con quién trabajas. Eso también es ser jefa.','Fire a client who wasn’t right for me','Fired a client','You chose who you work with. That’s being the boss too.'],
 ['idioma','money','Trabajar con clientes de otro país o en otro idioma','Clientes internacionales','Tu negocio ya no cabe en un solo idioma.','Work with clients from another country or in another language','International clients','Your business no longer fits in one language.'],
 ['agenda','money','Llenar la agenda o tener lista de espera','Agenda llena','Hubo gente esperando para trabajar contigo. Apúntatelo.','Fill my calendar or have a waiting list','Fully booked','People waited to work with you. Write that down.'],
 ['caso','money','Cerrar un caso o un acuerdo complicado','Cerrar un caso difícil','Lo complicado se resolvió porque tú no soltaste.','Close a tricky case or deal','Closed a tough case','The tricky one got solved because you didn’t let go.'],
 ['servicio','biz','Lanzar un servicio, programa o paquete nuevo','Lanzar algo nuevo','Lo sacaste al mundo sin esperar a que estuviera perfecto.','Launch a new service, programme or package','Launched something new','You put it out there without waiting for perfect.'],
-['retiro','biz','Organizar un retiro, un curso o un viaje propio','Mi propio retiro o viaje','Creaste una experiencia desde cero, y la gente vino.','Run my own retreat, course or trip','My own retreat or trip','You built an experience from scratch, and people came.'],
+['aniversario','biz','Celebrar un aniversario de mi negocio','Aniversario del negocio','Tu negocio sigue en pie, y eso no lo consigue cualquiera.','Celebrate a business anniversary','Business anniversary','Your business is still standing, and not everyone gets there.'],
+['otropais','biz','Emprender en un país que no es el mío','Emprender en otro país','Otro idioma, otras reglas, otra cultura, y aun así lo levantaste.','Run a business in a country that isn’t mine','Built it abroad','New language, new rules, new culture, and you built it anyway.'],
+['ia','biz','Usar IA en mi negocio','Usar IA','Te atreviste con la IA mientras mucha gente la sigue mirando de lejos.','Use AI in my business','Used AI','You tried AI while plenty of people are still watching it from a distance.'],
+['colabora','biz','Colaborar con otra empresaria','Colaborar con otra empresaria','Sumaste fuerzas con otra mujer. Así crece una red.','Collaborate with another businesswoman','Teamed up with another founder','You joined forces with another woman. That’s how a network grows.'],
 ['proyecto','biz','Entregar un proyecto del que presumo','Un proyecto para presumir','Hay un sitio en el mundo que lleva tu firma.','Deliver a project I love showing off','A project to brag about','There’s a place in the world with your signature on it.'],
+['retiro','biz','Organizar un retiro, un curso o un viaje propio','Mi propio retiro o viaje','Creaste una experiencia desde cero, y la gente vino.','Run my own retreat, course or trip','My own retreat or trip','You built an experience from scratch, and people came.'],
 ['local','biz','Abrir oficina, consulta o local propio','Abrir mi propio espacio','Tu negocio ya tiene dirección, y no es la mesa de la cocina.','Open my own office, practice or shop','Opened my own space','Your business has an address now, and it’s not the kitchen table.'],
 ['web','biz','Renovar mi web o mi marca','Nueva web o marca','Por fin tu imagen está a la altura de tu trabajo.','Refresh my website or brand','New website or brand','Your image finally matches your work.'],
 ['digital','biz','Digitalizar facturas, citas o expedientes','Adiós al papel','Menos carpetas y más tiempo para tus clientes.','Digitise invoices, bookings or case files','Went paperless','Fewer folders, more time for clients.'],
-['ia','biz','Usar IA en mi negocio','Usar IA','Te atreviste con la IA mientras mucha gente la sigue mirando de lejos.','Use AI in my business','Used AI','You tried AI while plenty of people are still watching it from a distance.'],
 ['delegar','biz','Contratar o delegar','Delegar','Soltaste tareas, y tu tiempo ahora vale más.','Hire or delegate','Delegated','You let go of tasks, and your time is worth more now.'],
-['colabora','biz','Colaborar con otra empresaria','Colaborar con otra empresaria','Sumaste fuerzas con otra mujer. Así crece una red.','Collaborate with another businesswoman','Teamed up with another founder','You joined forces with another woman. That’s how a network grows.'],
-['temporada','you','Sobrevivir a la temporada alta sin perder la calma','Temporada alta superada','Campaña de la renta, verano o lo que te toque: saliste entera.','Survive peak season without losing my cool','Survived peak season','Tax season, summer rush or whatever yours is: you came out in one piece.'],
+['toalla','you','Pasar un mal momento sin tirar la toalla','No tirar la toalla','Hubo días para dejarlo, y seguiste. Eso es lo más rockstar de todo.','Get through a rough patch without quitting','Didn’t quit','There were days to give up, and you kept going. That’s the most rockstar thing of all.'],
+['celebrar','you','Celebrar un logro en vez de pasar al siguiente','Celebrar un logro','Te paraste a celebrarlo. Las rockstars también saludan al público.','Celebrate a win instead of rushing to the next thing','Celebrated a win','You stopped to celebrate. Rockstars take a bow too.'],
 ['limites','you','Poner límites: nada de WhatsApp a las once de la noche','Poner límites','Tus horarios vuelven a ser tuyos.','Set boundaries: no client texts at 11pm','Set boundaries','Your hours belong to you again.'],
-['formacion','you','Formarme o sacarme una certificación','Nueva formación','Volviste a ser alumna. Las buenas siempre lo son.','Train or get certified','New qualification','You became a student again. The good ones always do.'],
+['cuidarme','you','Cuidarme sin sentirme culpable','Cuidarme sin culpa','Te pusiste en tu propia agenda. Ya tocaba.','Look after myself without feeling guilty','Self-care, no guilt','You put yourself in your own calendar. About time.'],
+['mentora','you','Ser mentora o abrir camino a otra mujer','Abrir camino a otra','Ahora eres tú quien abre camino a las que vienen detrás.','Mentor another woman or open a door for her','Opened a door for another woman','Now you’re the one opening doors for the women behind you.'],
 ['ayuda','you','Pedir ayuda','Pedir ayuda','Pedir ayuda también es liderar.','Ask for help','Asked for help','Asking for help is leadership too.'],
-['vacas','you','Tomarme vacaciones de verdad','Vacaciones de verdad','Desconectaste y el negocio siguió en pie.','Take a real holiday','Took a real holiday','You switched off and the business survived.'],
-['cuidarme','you','Cuidarme sin sentirme culpable','Cuidarme sin culpa','Te pusiste en tu propia agenda. Ya tocaba.','Look after myself without feeling guilty','Self-care, no guilt','You put yourself in your own calendar. About time.']
+['temporada','you','Sobrevivir a la temporada alta sin perder la calma','Temporada alta superada','Campaña de la renta, verano o lo que te toque: saliste entera.','Survive peak season without losing my cool','Survived peak season','Tax season, summer rush or whatever yours is: you came out in one piece.'],
+['formacion','you','Formarme o sacarme una certificación','Nueva formación','Volviste a ser alumna. Las buenas siempre lo son.','Train or get certified','New qualification','You became a student again. The good ones always do.'],
+['vacas','you','Tomarme vacaciones de verdad','Vacaciones de verdad','Desconectaste y el negocio siguió en pie.','Take a real holiday','Took a real holiday','You switched off and the business survived.']
 ].map(a=>({id:a[0],g:a[1],es:{l:a[2],p:a[3],n:a[4]},en:{l:a[5],p:a[6],n:a[7]}}));
 
 const CREW=[
@@ -311,7 +324,9 @@ function data(){
   const l=S.lang,t=L();
   const firsts=FIRST.filter(f=>S.first.includes(f.id)).map(f=>({p:f[l].p,n:f[l].n})).concat(S.cf.map(c=>({p:c,n:t.custom})));
   const crew=CREW.filter(c=>S.crew.includes(c.id));
-  return{name:S.name.trim(),firsts,crew:crew.map(c=>c[l].p).concat(S.cc),crewK:crew.map(c=>c.k),hasCrew:crew.length+S.cc.length>0,who:S.who.trim(),said:S.said.trim()};
+  const r={name:S.name.trim(),firsts,crew:crew.map(c=>c[l].p).concat(S.cc),crewK:crew.map(c=>c.k),hasCrew:crew.length+S.cc.length>0,who:S.who.trim(),said:S.said.trim()};
+  if(!r.said&&!r.who){let h=7;for(const c of r.name.toLowerCase())h=(h*31+c.charCodeAt(0))%9973;const q=t.quotes[h%t.quotes.length];r.said=q[0];r.who=q[1];r.fb=true}
+  return r;
 }
 
 function posterHTML(d,t){
@@ -321,7 +336,7 @@ function posterHTML(d,t){
   (items?'<div class="p-sec"><div class="p-h">'+t.firsts+'</div><ul class="p-dates">'+items+'</ul></div>':'')+
   '<div class="p-sec"><div class="p-h">'+t.press+'</div>'+press+'</div>'+
   (d.hasCrew?'<div class="p-sec"><div class="p-h">'+t.crew+'</div><div class="p-crew">'+esc(d.crew.join(' · '))+'</div></div>':'')+
-  '<div class="p-foot">'+t.foot+'</div></div>';
+  '<div class="p-tag">'+t.tag+'</div><div class="p-foot">'+t.foot+'</div></div>';
 }
 
 function wrapPoster(inner,back){
@@ -341,14 +356,21 @@ function sampleData(){
   return{name:'Marta',firsts:[{p:es?'Subir tarifas':'Raised my rates'},{p:es?'Clientes internacionales':'International clients'},{p:es?'Poner límites':'Set boundaries'}],crew:es?['la red','las amigas','sofá y manta']:['the network','friends','sofa & blanket'],hasCrew:true,who:'Lucía',said:es?'Por fin entiendo mis números.':'I finally understand my numbers.'};
 }
 
+const OPEN=new Set();
 function chips(el,list,sel,custom,key,ckey){
   const l=S.lang;let html='',g='';
   const one=c=>'<button class="chip" data-id="'+c.id+'" aria-pressed="'+sel.includes(c.id)+'">'+esc(c[l].l)+'</button>';
-  if(list[0].g){list.forEach(c=>{if(c.g!==g){html+=(g?'</div>':'')+'<div class="gh">'+GROUPS[c.g][l==='es'?0:1]+'</div><div class="chips">';g=c.g}html+=one(c)});html+='</div>'}
+  if(list[0].g){const gs=[...new Set(list.map(c=>c.g))];
+    gs.forEach(gk=>{const items=list.filter(c=>c.g===gk),open=OPEN.has(gk);let hid=0;
+      html+='<div class="gh">'+GROUPS[gk][l==='es'?0:1]+'</div><div class="chips">';
+      items.forEach((c,i)=>{if(i<6||open||sel.includes(c.id))html+=one(c);else hid++});
+      if(hid)html+='<button class="chip morebtn" data-more="'+gk+'">'+esc(L().showMore(hid))+'</button>';
+      html+='</div>'})}
   else html='<div class="chips">'+list.map(one).join('')+'</div>';
   if(custom.length)html+='<div class="chips" style="margin-top:10px">'+custom.map((c,i)=>'<button class="chip" data-c="'+i+'" aria-pressed="true">'+esc(c)+'<span class="x" aria-hidden="true">×</span></button>').join('')+'</div>';
   el.innerHTML=html;
   el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;
+    if(b.dataset.more){OPEN.add(b.dataset.more);chips(el,list,S[key],S[ckey],key,ckey);return}
     if(b.dataset.id){const id=b.dataset.id,a=S[key];const i=a.indexOf(id);i<0?a.push(id):a.splice(i,1)}
     else S[ckey].splice(+b.dataset.c,1);
     save();chips(el,list,S[key],S[ckey],key,ckey)};
@@ -358,7 +380,7 @@ function notes(d,t){
   const n=d.firsts.length,out=[];
   out.push('<p class="big">'+n+'</p><p>'+esc(t.nFirst(n))+' '+esc(t.cnt(n))+'</p>');
   d.firsts.slice(0,3).forEach(f=>out.push('<p><strong>'+esc(f.p)+'.</strong> '+esc(f.n)+'</p>'));
-  out.push('<h3>'+t.pressT+'</h3><p>'+esc(d.said?t.pressY(d.who||t.someone):d.who?t.pressW(d.who):t.pressNote)+'</p>');
+  out.push('<h3>'+t.pressT+'</h3><p>'+esc(d.fb?t.pressNote:d.said?t.pressY(d.who||t.someone):d.who?t.pressW(d.who):t.pressNote)+'</p>');
   const net=d.crewK.includes(1)||S.cc.length>0,rest=d.crewK.includes(2);
   out.push('<h3>'+t.crewT+'</h3><p>'+esc(!d.hasCrew?t.crewNone:[net?t.crewNet:'',rest?t.crewRest:'',!net&&!rest?t.crewBase:''].filter(Boolean).join(' '))+'</p>');
   out.push('<h3>'+t.hideT+'</h3><p>'+esc(t.hideP)+'</p>');
@@ -452,6 +474,7 @@ function paint(x,d,t,k){
   if(d.said){F(44,'italic');wrap(x,'«'+d.said+'»',TW,4).forEach(ln=>{y+=58*k;x.fillText(ln,M,y)});if(d.who){F(38,'700');y+=56*k;x.fillText('— '+d.who,M,y)}}
   else{F(44,'italic');wrap(x,d.who?t.pressW(d.who):t.pressN,TW,3).forEach(ln=>{y+=58*k;x.fillText(ln,M,y)})}
   if(d.hasCrew){head(t.crew);F(42,'600');wrap(x,d.crew.join(' · '),TW,3).forEach(ln=>{y+=56*k;x.fillText(ln,M,y)})}
+  x.fillStyle=RED;x.font='58px Anton';x.fillText(t.tag.toUpperCase(),M,1790);
   x.fillStyle='#7a6f66';x.font='24px "DM Sans"';x.fillText(t.foot,M,1856);
   return y;
 }
@@ -460,7 +483,7 @@ async function png(){
   const d=data(),t=L();
   try{await Promise.all(['60px Anton','700 46px "DM Sans"','italic 44px "DM Sans"','600 42px "DM Sans"','24px "DM Sans"'].map(f=>document.fonts.load(f)))}catch(e){}
   const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
-  let k=1.2;while(k>.62&&paint(x,d,t,k)>1780)k-=.05;
+  let k=1.2;while(k>.55&&paint(x,d,t,k)>1700)k-=.05;
   paint(x,d,t,k);
   return new Promise(r=>c.toBlob(r,'image/png'));
 }
