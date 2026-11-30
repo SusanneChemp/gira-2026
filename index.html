@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gira 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: warm, ironic Christmas gift for women entrepreneurs, a night at a gig
+   IDEA a folded paper tour poster you hold under stage lights; flip it for the backstage pass
+   PICTURE the poster as a 3D object that tilts, drops in, gets stamped, flips over
+   COLOUR plum night #170f1f, paper #f3ecdf, ink #1b1420, stamp red #FF4D3D, amber and magenta stage light
+   TYPE Anton (gig poster) + DM Sans
+   LAYOUT intro: text left, poster right; phone: title, poster, button. Questions in one calm column */
+:root{color-scheme:dark;--bg:#170f1f;--ink:#f6efe4;--muted:#b3a8ba;--line:#3d2c4a;--chip:#221729;--red:#FF4D3D;--paper:#f3ecdf;--pink:#1b1420}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;min-height:100svh;position:relative}
+body::before,body::after{content:"";position:fixed;z-index:-1;width:70vmax;height:70vmax;border-radius:50%;pointer-events:none}
+body::before{left:-25vmax;top:-30vmax;background:radial-gradient(circle,rgba(255,170,70,.28),transparent 62%);animation:drift 14s ease-in-out infinite alternate}
+body::after{right:-25vmax;top:-20vmax;background:radial-gradient(circle,rgba(214,40,120,.30),transparent 62%);animation:drift 17s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(6vmax,8vmax)}}
+button,input,textarea{font:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(5vw,16px)}
+.mark{font-family:Anton,Impact,sans-serif;font-size:22px;letter-spacing:.04em}
+.mark b{color:var(--red);font-weight:400}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:rgba(0,0,0,.2)}
+.lang button{background:none;border:0;color:var(--muted);padding:8px 14px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--paper);color:var(--pink);font-weight:700}
+.wrapx{padding:clamp(20px,4vw,56px) max(5vw,16px) 48px}
+.intro,.res{display:grid;gap:clamp(24px,5vw,72px);max-width:1100px;margin:0 auto}
+.intro{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center}
+.res{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0;text-transform:uppercase}
+h1{font-size:clamp(46px,7.5vw,84px)}
+h1 em,h2 em{font-style:normal;color:var(--red)}
+h2{font-size:clamp(30px,4.2vw,44px)}
+.lead{font-size:17px;max-width:34em;color:#e7dfe9;margin:18px 0 26px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input[type=text],textarea{width:100%;font-size:16px;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:var(--chip);color:var(--ink)}
+#name{max-width:360px}
+input::placeholder,textarea::placeholder{color:#857a8c}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.go{display:inline-flex;align-items:center;background:var(--paper);color:var(--pink);border:0;border-radius:10px;padding:13px 26px;min-height:48px;font-family:Anton,Impact,sans-serif;font-size:20px;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;box-shadow:0 5px 0 #b3a58f,0 10px 20px rgba(0,0,0,.35);transition:transform .08s,box-shadow .08s}
+.go:hover{background:#fff7ea}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #b3a58f,0 4px 10px rgba(0,0,0,.3)}
+.ghost{background:var(--chip);border:2px solid var(--line);color:var(--ink);border-radius:10px;padding:11px 20px;min-height:48px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #120b17;transition:transform .08s,box-shadow .08s}
+.ghost:active{transform:translateY(3px);box-shadow:0 1px 0 #120b17}
+.small{font-size:14px;color:var(--muted);margin-top:16px;max-width:34em}
+.credit{font-size:13px;color:#8a7f90;margin-top:22px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:20px}
+.posterwrap{display:flex;justify-content:center;perspective:1100px}
+.sample{transform:rotate(2deg);position:relative;width:min(100%,400px)}
+.sample::after{content:attr(data-l);position:absolute;top:-26px;right:0;font-size:13px;color:var(--muted)}
+.tilt{transform-style:preserve-3d;transition:transform .35s ease-out;width:min(100%,400px)}
+.tilt.live{transition:transform .06s linear}
+.card{position:relative;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1);cursor:pointer}
+.card.flipped{transform:rotateY(180deg)}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;position:relative}
+.back{position:absolute;inset:0;transform:rotateY(180deg)}
+.glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),rgba(255,255,255,.22),transparent 42%);opacity:0;transition:opacity .3s}
+.live .glare{opacity:1}
+.poster{position:relative;width:100%;background:var(--paper);color:var(--pink);padding:20px 0 20px;border-radius:3px;overflow:hidden;isolation:isolate;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 30px 50px -10px rgba(0,0,0,.6),0 12px 18px rgba(0,0,0,.3);
+background-image:linear-gradient(90deg,transparent 49.7%,rgba(60,40,30,.10) 50%,rgba(255,255,255,.7) 50.3%,transparent 50.8%),linear-gradient(180deg,transparent 33%,rgba(60,40,30,.08) 33.3%,rgba(255,255,255,.6) 33.6%,transparent 34%),linear-gradient(180deg,transparent 66%,rgba(60,40,30,.08) 66.3%,rgba(255,255,255,.6) 66.6%,transparent 67%),linear-gradient(135deg,rgba(255,255,255,.35),transparent 40%,rgba(80,50,30,.10))}
+.poster::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,rgba(255,77,61,.6) 1.3px,transparent 1.7px) 0 0/9px 9px;-webkit-mask-image:radial-gradient(circle at 100% 0%,#000 0%,transparent 52%);mask-image:radial-gradient(circle at 100% 0%,#000 0%,transparent 52%)}
+.poster::after{content:"";position:absolute;inset:8px;border:1.5px solid rgba(27,20,32,.35);pointer-events:none}
+.p-band{font-family:Anton,Impact,sans-serif;color:var(--red);font-size:22px;padding:0 24px;letter-spacing:.06em}
+.p-name{font-family:Anton,Impact,sans-serif;font-size:clamp(52px,14vw,92px);line-height:.95;padding:6px 24px 0;overflow-wrap:anywhere;text-transform:uppercase}
+.p-claim{font-family:Anton,Impact,sans-serif;color:var(--red);font-size:34px;padding:2px 24px 0;text-transform:uppercase;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.stamp{display:inline-block;transform:rotate(-9deg);border:4px solid var(--red);font-size:22px;line-height:1.2;padding:2px 10px;letter-spacing:.06em}
+.p-sec{padding:14px 24px 0}
+.p-h{font-family:Anton,Impact,sans-serif;font-size:19px;text-transform:uppercase;border-top:2px solid var(--pink);padding-top:8px;margin-bottom:4px}
+.p-dates{list-style:none;margin:0;padding:0;font-weight:700;font-size:16px}
+.p-dates li{display:flex;gap:8px;padding:2px 0}
+.p-dates li::before{content:"\2605";color:var(--red)}
+.p-press{margin:0;font-style:italic;font-size:16px}
+.p-press cite{display:block;font-style:normal;font-weight:700;font-size:14px;margin-top:2px}
+.p-crew{font-size:15px;font-weight:600}
+.p-foot{padding:16px 24px 0;font-size:11px;color:#7a6f66}
+.pass{height:100%;border-radius:14px;background:linear-gradient(160deg,#2b1c36,#140c1a);border:1px solid #4a3658;box-shadow:0 30px 50px -10px rgba(0,0,0,.6);padding:26px 24px;display:flex;flex-direction:column;gap:12px;overflow:auto;color:var(--ink)}
+.hole{width:64px;height:12px;border-radius:8px;background:var(--bg);box-shadow:inset 0 2px 4px rgba(0,0,0,.6);margin:0 auto 6px}
+.pass-k{font-family:Anton,Impact,sans-serif;font-size:15px;letter-spacing:.12em;color:var(--red)}
+.pass-n{font-family:Anton,Impact,sans-serif;font-size:clamp(40px,10vw,60px);line-height:.95;text-transform:uppercase}
+.pass h4{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;margin:8px 0 0;text-transform:uppercase}
+.pass p{margin:0;color:#e2d9e6}
+.pass .bar{margin-top:auto;height:44px;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 5px,var(--ink) 5px 6px,transparent 6px 10px);opacity:.8}
+.flipnote{font-size:13px;color:var(--muted);text-align:center;margin-top:14px}
+.enter{animation:drop .9s cubic-bezier(.2,.8,.25,1.05) backwards}
+@keyframes drop{from{transform:translateY(-60px) rotateX(55deg) rotateZ(-6deg);opacity:0}}
+.slam .stamp{animation:slam .45s .85s cubic-bezier(.3,1.7,.5,1) backwards}
+@keyframes slam{from{transform:scale(2.8) rotate(-26deg);opacity:0}}
+@media(hover:none){.tilt.idle{animation:sway 7s ease-in-out infinite}}
+@keyframes sway{0%,100%{transform:rotateY(-8deg) rotateX(3deg)}50%{transform:rotateY(8deg) rotateX(-2deg)}}
+.q{max-width:720px;margin:0 auto}
+.prog{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:10px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#ffaa46,var(--red));transition:width .3s}
+.stepl{font-size:14px;color:var(--muted);margin-bottom:12px}
+.hint{color:var(--muted);margin:10px 0 8px}
+.gh{font-family:Anton,Impact,sans-serif;font-size:17px;letter-spacing:.04em;text-transform:uppercase;color:#ffaa46;margin:22px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:12px 10px}
+.chip{background:var(--chip);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;text-align:left;font-size:16px;box-shadow:0 4px 0 #0f0913;transition:transform .08s,box-shadow .08s,background .15s}
+.chip:hover{border-color:#6c5579}
+.chip:active{transform:translateY(3px);box-shadow:0 1px 0 #0f0913}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--pink);font-weight:700;transform:translateY(3px);box-shadow:0 1px 0 #8f2017,0 0 18px rgba(255,77,61,.35)}
+.chip[aria-pressed=true]::before{content:"\2713  "}
+.chip .x{margin-left:8px}
+.add{display:flex;gap:10px;margin-top:20px}
+.add input{flex:1}
+.field{margin-top:18px}
+textarea{min-height:96px;resize:vertical}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:30px;flex-wrap:wrap}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:10px 0;min-height:44px}
+.notes{max-width:36em}
+.notes h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;margin:26px 0 8px;color:#ffaa46;text-transform:uppercase}
+.notes p{margin:0 0 10px;color:#ebe3ee}
+.notes .big{font-family:Anton,Impact,sans-serif;font-size:clamp(44px,6vw,64px);color:var(--ink);line-height:1;margin:22px 0 4px}
+.toast{min-height:22px;font-size:14px;color:#ffaa46;margin-top:8px}
+.ov{position:fixed;inset:0;background:rgba(10,5,14,.88);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.ov.on{display:flex}
+.ovb{background:#1f1426;border:1px solid var(--line);border-radius:14px;padding:18px;max-width:420px;width:100%;max-height:100%;overflow:auto;text-align:center}
+.ovb img{max-width:100%;max-height:62vh;border-radius:4px}
+.ovb textarea{min-height:180px}
+[hidden]{display:none!important}
+@media(max-width:820px){.intro,.res{grid-template-columns:minmax(0,1fr)}.sample{transform:rotate(1.5deg)}.posterwrap{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="mark">GIRA <b>2026</b></div>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button id="l-es" aria-pressed="true">ES</button>
+    <button id="l-en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main class="wrapx">
+<section id="s0">
+  <div class="intro">
+    <div>
+      <h1 data-i="introTitle">2026: lo has <em>petado</em>.</h1>
+      <p class="lead" data-i="introLead">Tres preguntas, un par de minutos. Al final te espera el cartel de tu gira 2026. Porque este año fue una gira, aunque a ratos pareciera una montaña rusa.</p>
+      <label for="name" data-i="nameLabel">¿Cómo te llamas? (opcional)</label>
+      <input type="text" id="name" maxlength="18" autocomplete="given-name">
+      <div class="row"><button class="go" id="start" data-i="start">Empezar</button></div>
+      <p class="small" data-i="privacy">Tus respuestas se quedan en tu móvil. No se guarda ni se envía nada a nadie.</p>
+      <p class="credit" data-i="gift">Un regalo de Navidad de Susanne Drews, Educadora de IA.</p>
+    </div>
+    <div class="posterwrap"><div class="sample" id="sample" data-l="Ejemplo"></div></div>
+  </div>
+</section>
+
+<section id="s1" class="q" hidden>
+  <div class="prog"><i style="width:33%"></i></div>
+  <div class="stepl" data-step="1"></div>
+  <h2 data-i="q1">¿Qué hiciste este año por <em>primera vez</em>?</h2>
+  <p class="hint" data-i="q1h">Marca todo lo que encaje. Lo pequeño también cuenta.</p>
+  <div id="c-first"></div>
+  <div class="add"><input type="text" id="o-first" maxlength="60"><button class="ghost" id="a-first" data-i="add">Añadir</button></div>
+  <div class="nav"><button class="ghost" data-go="0" data-i="back">Atrás</button><button class="go" data-go="2" data-i="next">Siguiente</button></div>
+</section>
+
+<section id="s2" class="q" hidden>
+  <div class="prog"><i style="width:66%"></i></div>
+  <div class="stepl" data-step="2"></div>
+  <h2 data-i="q2">¿A quién <em>ayudaste</em> a entender algo o a atreverse?</h2>
+  <p class="hint" data-i="q2h">Piensa en una persona concreta y en algo que te dijo.</p>
+  <div class="field"><label for="who" data-i="whoL">¿Quién?</label><input type="text" id="who" maxlength="40"></div>
+  <div class="field"><label for="said" data-i="saidL">¿Qué te dijo, o qué cambió gracias a ti?</label><textarea id="said" maxlength="160"></textarea></div>
+  <button class="link" id="skip2" data-i="skip2">Ahora no se me ocurre nadie</button>
+  <div class="nav"><button class="ghost" data-go="1" data-i="back">Atrás</button><button class="go" data-go="3" data-i="next">Siguiente</button></div>
+</section>
+
+<section id="s3" class="q" hidden>
+  <div class="prog"><i style="width:100%"></i></div>
+  <div class="stepl" data-step="3"></div>
+  <h2 data-i="q3">Cuando todo se tambalea, ¿qué te <em>sostiene</em>?</h2>
+  <p class="hint" data-i="q3h">Tu crew de gira. Marca todo lo que te ayuda.</p>
+  <div id="c-crew" style="margin-top:18px"></div>
+  <div class="add"><input type="text" id="o-crew" maxlength="40"><button class="ghost" id="a-crew" data-i="add">Añadir</button></div>
+  <div class="nav"><button class="ghost" data-go="2" data-i="back">Atrás</button><button class="go" data-go="4" data-i="finish">Ver mi cartel</button></div>
+</section>
+
+<section id="s4" hidden>
+  <div class="res">
+    <div class="posterwrap" id="final" style="flex-direction:column;align-items:center"></div>
+    <div class="notes">
+      <h2 id="hello"></h2>
+      <div id="notes"></div>
+      <div class="row">
+        <button class="go" id="save" data-i="save">Guardar cartel</button>
+        <button class="ghost" id="copy" data-i="copy">Copiar texto</button>
+        <button class="ghost" id="flip" data-i="flip">Darle la vuelta</button>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+      <div class="row"><button class="link" data-go="1" data-i="edit">Cambiar respuestas</button><button class="link" id="restart" data-i="restart">Empezar de nuevo</button></div>
+      <p class="credit" data-i="gift">Un regalo de Navidad de Susanne Drews, Educadora de IA.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true">
+  <div class="ovb">
+    <div id="ovc"></div>
+    <p class="small" id="ovt" style="margin:12px auto"></p>
+    <button class="go" id="ovx" data-i="close">Cerrar</button>
+  </div>
+</div>
+
+<script>
+{
+const T={
+es:{introTitle:'2026: lo has <em>petado</em>.',introLead:'Tres preguntas, un par de minutos. Al final te espera el cartel de tu gira 2026. Porque este año fue una gira, aunque a ratos pareciera una montaña rusa.',nameLabel:'¿Cómo te llamas? (opcional)',start:'Empezar',privacy:'Tus respuestas se quedan en tu móvil. No se guarda ni se envía nada a nadie.',gift:'Un regalo de Navidad de Susanne Drews, Educadora de IA.',step:'Pregunta {n} de 3',q1:'¿Qué hiciste este año por <em>primera vez</em>?',q1h:'Marca todo lo que encaje. Lo pequeño también cuenta.',otherFirst:'Otra primera vez…',add:'Añadir',back:'Atrás',next:'Siguiente',q2:'¿A quién <em>ayudaste</em> a entender algo o a atreverse?',q2h:'Piensa en una persona concreta y en algo que te dijo.',whoL:'¿Quién?',whoPh:'Ana, una clienta',saidL:'¿Qué te dijo, o qué cambió gracias a ti?',saidPh:'Por fin entiendo mis números.',skip2:'Ahora no se me ocurre nadie',q3:'Cuando todo se tambalea, ¿qué te <em>sostiene</em>?',q3h:'Tu crew de gira. Marca todo lo que te ayuda.',otherCrew:'Otra cosa…',finish:'Ver mi cartel',save:'Guardar cartel',copy:'Copiar texto',edit:'Cambiar respuestas',restart:'Empezar de nuevo',close:'Cerrar',sample:'Ejemplo',
+hello:n=>n?n+', lo has <em>petado</em>.':'Lo has <em>petado</em>.',tour:'GIRA 2026',claim:'lo ha petado',firsts:'Primeras veces',press:'La crítica',crew:'Crew',sold:'AGOTADO',you:'TÚ',foot:'Un regalo de Susanne Drews · susannedrews.com',more:n=>'y '+n+' más',
+nFirst:n=>n===1?'primera vez en un año.':'primeras veces en un año.',
+cnt:n=>n>=5?'Esto no fue un año, fue una gira en toda regla.':n>=2?'Cada una te sacó de tu zona cómoda, y volviste con algo nuevo.':n===1?'Basta una primera vez para cambiar el rumbo.':'Este año tocaba aguantar y seguir adelante. Eso también es una gira, y de las duras.',
+custom:'Esta la has añadido tú. Seguro que tiene historia.',
+pressT:'La crítica',pressY:w=>'Hay gente a la que le va mejor porque se cruzó contigo. '+w+' es una de ellas.',someone:'Esa persona',pressW:w=>'Gracias a ti, '+w+' dio un paso. Eso no sale en ninguna factura, pero cuenta.',pressN:'Seguro que alguien habla bien de ti cuando no estás.',pressNote:'Puede que hoy no se te ocurra nadie. Apuesta a que alguien sí se acuerda de ti.',
+crewT:'Tu crew',crewNet:'No lo haces sola, y eso es parte de tu fuerza.',crewRest:'Y sí, parar también es parte de la gira. Sin descanso no hay segundo concierto.',crewBase:'Saber qué te sostiene es medio camino andado.',crewNone:'Este año has tirado mucho de ti misma. En 2027, déjate ayudar un poco más.',
+hideT:'Por qué no deberías esconderte',hideP:'Porque todo esto pasó de verdad, aunque no lo hayas publicado. Porque alguien ahí fuera necesita justo lo que tú sabes. En 2027: menos esconderse y más cartel.',
+pass:'BACKSTAGE · ACCESO TOTAL',valid:'Válido para toda la gira 2027',passLine:'Para los días en que dudes de ti: dale la vuelta y vuelve a mirar el cartel.',flip:'Darle la vuelta',flipNote:'Toca el cartel para darle la vuelta.',saved:'Guardado.',copied:'Texto copiado.',ovImg:'Mantén pulsada la imagen para guardarla, o haz una captura de pantalla.',ovTxt:'Copia el texto desde aquí.',making:'Imprimiendo tu cartel…',
+copyHead:n=>(n?n+' · ':'')+'Mi gira 2026',copyFoot:'Hecho con el regalo de Navidad de Susanne Drews, Educadora de IA.'},
+en:{introTitle:'2026: you <em>rocked</em> it.',introLead:'Three questions, a couple of minutes. At the end you get the poster of your 2026 tour. Because this year was a tour, even when it felt like a rollercoaster.',nameLabel:'Your first name (optional)',start:'Let’s go',privacy:'Your answers stay on your device. Nothing is stored or sent anywhere.',gift:'A Christmas gift from Susanne Drews, AI Educator.',step:'Question {n} of 3',q1:'What did you do for the <em>first time</em> this year?',q1h:'Tick everything that fits. Small things count too.',otherFirst:'Another first…',add:'Add',back:'Back',next:'Next',q2:'Who did you <em>help</em> understand something, or dare to try?',q2h:'Think of one person and something they told you.',whoL:'Who?',whoPh:'Ana, a client',saidL:'What did they say, or what changed thanks to you?',saidPh:'I finally understand my numbers.',skip2:'No one comes to mind right now',q3:'When everything wobbles, what keeps you <em>going</em>?',q3h:'Your tour crew. Tick everything that helps.',otherCrew:'Something else…',finish:'Show my poster',save:'Save poster',copy:'Copy text',edit:'Edit answers',restart:'Start over',close:'Close',sample:'Example',
+hello:n=>n?n+', you <em>rocked</em> it.':'You <em>rocked</em> it.',tour:'WORLD TOUR 2026',claim:'rocked it',firsts:'First times ever',press:'The reviews',crew:'Crew',sold:'SOLD OUT',you:'YOU',foot:'A gift from Susanne Drews · susannedrews.com',more:n=>'and '+n+' more',
+nFirst:n=>n===1?'first time in one year.':'first times in one year.',
+cnt:n=>n>=5?'That wasn’t a year, that was a full-blown tour.':n>=2?'Each one pulled you out of your comfort zone, and you came back with something new.':n===1?'One first time is enough to change direction.':'This year was about holding on and keeping going. That’s a tour too, and a tough one.',
+custom:'You added this one yourself. Bet there’s a story behind it.',
+pressT:'The reviews',pressY:w=>'Some people are doing better because they crossed paths with you. '+w+' is one of them.',someone:'That person',pressW:w=>'Thanks to you, '+w+' took a step forward. It won’t show up on an invoice, but it counts.',pressN:'Someone is saying good things about you right now.',pressNote:'Maybe no one comes to mind today. Odds are someone remembers you.',
+crewT:'Your crew',crewNet:'You’re not doing this alone, and that’s part of your strength.',crewRest:'And yes, stopping is part of the tour too. No rest, no second show.',crewBase:'Knowing what holds you up is half the battle.',crewNone:'You carried a lot by yourself this year. In 2027, let people help a little more.',
+hideT:'Why you shouldn’t hide',hideP:'Because all of this really happened, even if you never posted about it. Because someone out there needs exactly what you know. In 2027: less hiding, more poster.',
+pass:'BACKSTAGE · ALL ACCESS',valid:'Valid for the whole 2027 tour',passLine:'For the days you doubt yourself: flip it over and look at the poster again.',flip:'Flip it',flipNote:'Tap the poster to flip it.',saved:'Saved.',copied:'Text copied.',ovImg:'Press and hold the image to save it, or take a screenshot.',ovTxt:'Copy the text from here.',making:'Printing your poster…',
+copyHead:n=>(n?n+' · ':'')+'My 2026 tour',copyFoot:'Made with a Christmas gift from Susanne Drews, AI Educator.'}};
+
+const GROUPS={seen:['Que te vean','Being seen'],money:['Clientes y dinero','Clients & money'],biz:['Tu negocio','Your business'],you:['Tú','You']};
+const FIRST=[
+['charla','seen','Dar una charla, un taller o una ponencia','Dar una charla','Te subiste a un escenario con los nervios incluidos. Eso cuenta doble.','Give a talk, workshop or presentation','Gave a talk','You got on stage, nerves included. That counts double.'],
+['prensa','seen','Salir en prensa, una revista o un podcast','Salir en prensa','Alguien pensó que tu historia merecía ser contada, y tenía razón.','Get featured in the press, a magazine or a podcast','Got featured','Someone thought your story was worth telling, and they were right.'],
+['cara','seen','Dar la cara en redes o en vídeo','Dar la cara en redes','Diste la cara. Literalmente.','Show my face on social media or video','Showed my face online','You showed up. Literally, face and all.'],
+['evento','seen','Ir sola a un evento sin conocer a nadie','Ir sola a un evento','Entraste sin conocer a nadie y saliste con contactos.','Go alone to an event where I knew no one','Went solo to an event','You walked in knowing no one and walked out with contacts.'],
+['premio','seen','Presentarme a un premio','Optar a un premio','Dijiste en voz alta que lo que haces merece reconocimiento.','Apply for an award','Applied for an award','You said out loud that your work deserves recognition.'],
+['grande','money','Conseguir un cliente grande','Un cliente grande','Alguien grande apostó por ti, y tenía buenas razones.','Land a big client','Landed a big client','Someone big bet on you, and they had good reasons.'],
+['tarifas','money','Subir mis tarifas','Subir tarifas','Tu trabajo vale lo que cobras, y ahora por fin lo cobras.','Raise my rates','Raised my rates','Your work is worth what you charge, and now you finally charge it.'],
+['no','money','Decir que no a un cliente o un proyecto','Decir que no','Cada no te dejó sitio para un sí mejor.','Say no to a client or project','Said no','Every no made room for a better yes.'],
+['idioma','money','Trabajar con clientes de otro país o en otro idioma','Clientes internacionales','Tu negocio ya no cabe en un solo idioma.','Work with clients from another country or in another language','International clients','Your business no longer fits in one language.'],
+['agenda','money','Llenar la agenda o tener lista de espera','Agenda llena','Hubo gente esperando para trabajar contigo. Apúntatelo.','Fill my calendar or have a waiting list','Fully booked','People waited to work with you. Write that down.'],
+['caso','money','Cerrar un caso o un acuerdo complicado','Cerrar un caso difícil','Lo complicado se resolvió porque tú no soltaste.','Close a tricky case or deal','Closed a tough case','The tricky one got solved because you didn’t let go.'],
+['servicio','biz','Lanzar un servicio, programa o paquete nuevo','Lanzar algo nuevo','Lo sacaste al mundo sin esperar a que estuviera perfecto.','Launch a new service, programme or package','Launched something new','You put it out there without waiting for perfect.'],
+['retiro','biz','Organizar un retiro, un curso o un viaje propio','Mi propio retiro o viaje','Creaste una experiencia desde cero, y la gente vino.','Run my own retreat, course or trip','My own retreat or trip','You built an experience from scratch, and people came.'],
+['proyecto','biz','Entregar un proyecto del que presumo','Un proyecto para presumir','Hay un sitio en el mundo que lleva tu firma.','Deliver a project I love showing off','A project to brag about','There’s a place in the world with your signature on it.'],
+['local','biz','Abrir oficina, consulta o local propio','Abrir mi propio espacio','Tu negocio ya tiene dirección, y no es la mesa de la cocina.','Open my own office, practice or shop','Opened my own space','Your business has an address now, and it’s not the kitchen table.'],
+['web','biz','Renovar mi web o mi marca','Nueva web o marca','Por fin tu imagen está a la altura de tu trabajo.','Refresh my website or brand','New website or brand','Your image finally matches your work.'],
+['digital','biz','Digitalizar facturas, citas o expedientes','Adiós al papel','Menos carpetas y más tiempo para tus clientes.','Digitise invoices, bookings or case files','Went paperless','Fewer folders, more time for clients.'],
+['ia','biz','Usar IA en mi negocio','Usar IA','Te atreviste con la IA mientras mucha gente la sigue mirando de lejos.','Use AI in my business','Used AI','You tried AI while plenty of people are still watching it from a distance.'],
+['delegar','biz','Contratar o delegar','Delegar','Soltaste tareas, y tu tiempo ahora vale más.','Hire or delegate','Delegated','You let go of tasks, and your time is worth more now.'],
+['colabora','biz','Colaborar con otra empresaria','Colaborar con otra empresaria','Sumaste fuerzas con otra mujer. Así crece una red.','Collaborate with another businesswoman','Teamed up with another founder','You joined forces with another woman. That’s how a network grows.'],
+['temporada','you','Sobrevivir a la temporada alta sin perder la calma','Temporada alta superada','Campaña de la renta, verano o lo que te toque: saliste entera.','Survive peak season without losing my cool','Survived peak season','Tax season, summer rush or whatever yours is: you came out in one piece.'],
+['limites','you','Poner límites: nada de WhatsApp a las once de la noche','Poner límites','Tus horarios vuelven a ser tuyos.','Set boundaries: no client texts at 11pm','Set boundaries','Your hours belong to you again.'],
+['formacion','you','Formarme o sacarme una certificación','Nueva formación','Volviste a ser alumna. Las buenas siempre lo son.','Train or get certified','New qualification','You became a student again. The good ones always do.'],
+['ayuda','you','Pedir ayuda','Pedir ayuda','Pedir ayuda también es liderar.','Ask for help','Asked for help','Asking for help is leadership too.'],
+['vacas','you','Tomarme vacaciones de verdad','Vacaciones de verdad','Desconectaste y el negocio siguió en pie.','Take a real holiday','Took a real holiday','You switched off and the business survived.'],
+['cuidarme','you','Cuidarme sin sentirme culpable','Cuidarme sin culpa','Te pusiste en tu propia agenda. Ya tocaba.','Look after myself without feeling guilty','Self-care, no guilt','You put yourself in your own calendar. About time.']
+].map(a=>({id:a[0],g:a[1],es:{l:a[2],p:a[3],n:a[4]},en:{l:a[5],p:a[6],n:a[7]}}));
+
+const CREW=[
+['red','Mi red de empresarias','la red','My network of businesswomen','the network',1],
+['amigas','Mis amigas','las amigas','My friends','friends',1],
+['familia','Mi familia','la familia','My family','family',1],
+['pareja','Mi pareja','la pareja','My partner','my partner',1],
+['hijos','Mis hijos','los peques','My kids','the kids',1],
+['mascota','Mi perro (o mi gato)','el perro','My dog (or cat)','the dog',1],
+['sofa','Sofá, manta y soltarlo todo','sofá y manta','Sofa, blanket and letting it all out','sofa & blanket',2],
+['mover','Moverme: deporte, caminar','moverme','Moving: sport, walks','moving',2],
+['mar','El mar, la naturaleza','el mar','The sea, nature','the sea',2],
+['mentora','Una mentora o coach','una mentora','A mentor or coach','a mentor',1],
+['diario','Escribir, mi diario','el diario','Writing, journaling','journaling',2],
+['cafe','Un café con alguien que me entiende','cafés que curan','Coffee with someone who gets it','healing coffees',1]
+].map(a=>({id:a[0],es:{l:a[1],p:a[2]},en:{l:a[3],p:a[4]},k:a[5]}));
+
+const KEY='gira2026';
+const blank=()=>({lang:'es',name:'',first:[],cf:[],who:'',said:'',crew:[],cc:[],step:0});
+let S=blank();
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object')S=Object.assign(blank(),v)}catch(e){}
+const h=location.hash.replace('#','');if(h==='en'||h==='es')S.lang=h;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L=()=>T[S.lang];
+let DL=null;
+try{if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{DL=d}).catch(()=>{})}catch(e){}
+
+function data(){
+  const l=S.lang,t=L();
+  const firsts=FIRST.filter(f=>S.first.includes(f.id)).map(f=>({p:f[l].p,n:f[l].n})).concat(S.cf.map(c=>({p:c,n:t.custom})));
+  const crew=CREW.filter(c=>S.crew.includes(c.id));
+  return{name:S.name.trim(),firsts,crew:crew.map(c=>c[l].p).concat(S.cc),crewK:crew.map(c=>c.k),hasCrew:crew.length+S.cc.length>0,who:S.who.trim(),said:S.said.trim()};
+}
+
+function posterHTML(d,t){
+  const items=d.firsts.slice(0,6).map(f=>'<li>'+esc(f.p)+'</li>').join('')+(d.firsts.length>6?'<li>'+esc(t.more(d.firsts.length-6))+'</li>':'');
+  const press=d.said?'<blockquote class="p-press">«'+esc(d.said)+'»'+(d.who?'<cite>— '+esc(d.who)+'</cite>':'')+'</blockquote>':'<p class="p-press">'+esc(d.who?t.pressW(d.who):t.pressN)+'</p>';
+  return '<div class="poster"><div class="p-band">'+t.tour+'</div><div class="p-name">'+esc(d.name||t.you)+'</div><div class="p-claim"><span>'+t.claim+'</span><span class="stamp">'+t.sold+'</span></div>'+
+  (items?'<div class="p-sec"><div class="p-h">'+t.firsts+'</div><ul class="p-dates">'+items+'</ul></div>':'')+
+  '<div class="p-sec"><div class="p-h">'+t.press+'</div>'+press+'</div>'+
+  (d.hasCrew?'<div class="p-sec"><div class="p-h">'+t.crew+'</div><div class="p-crew">'+esc(d.crew.join(' · '))+'</div></div>':'')+
+  '<div class="p-foot">'+t.foot+'</div></div>';
+}
+
+function wrapPoster(inner,back){
+  return '<div class="tilt idle"><div class="card'+(back?' enter slam':'')+'"><div class="face front">'+inner+'<div class="glare"></div></div>'+(back?'<div class="face back">'+back+'</div>':'')+'</div></div>';
+}
+function passHTML(d,t){
+  return '<div class="pass"><div class="hole"></div><div class="pass-k">'+t.pass+'</div><div class="pass-n">'+esc(d.name||t.you)+'</div><p><strong>'+d.firsts.length+'</strong> '+esc(t.nFirst(d.firsts.length))+'</p><h4>'+t.valid+'</h4><p>'+esc(t.passLine)+'</p><div class="bar"></div><p class="credit" style="margin:0">'+esc(t.gift)+'</p></div>';
+}
+function tilt(box){
+  const el=box.querySelector('.tilt');if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  box.onpointermove=e=>{if(e.pointerType==='touch')return;const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+    el.classList.add('live');el.style.transform='rotateY('+(px*18).toFixed(2)+'deg) rotateX('+(-py*14).toFixed(2)+'deg)';el.style.setProperty('--gx',((px+.5)*100).toFixed(1)+'%');el.style.setProperty('--gy',((py+.5)*100).toFixed(1)+'%')};
+  box.onpointerleave=()=>{el.classList.remove('live');el.style.transform=''};
+}
+function sampleData(){
+  const es=S.lang==='es';
+  return{name:'Marta',firsts:[{p:es?'Subir tarifas':'Raised my rates'},{p:es?'Clientes internacionales':'International clients'},{p:es?'Poner límites':'Set boundaries'}],crew:es?['la red','las amigas','sofá y manta']:['the network','friends','sofa & blanket'],hasCrew:true,who:'Lucía',said:es?'Por fin entiendo mis números.':'I finally understand my numbers.'};
+}
+
+function chips(el,list,sel,custom,key,ckey){
+  const l=S.lang;let html='',g='';
+  const one=c=>'<button class="chip" data-id="'+c.id+'" aria-pressed="'+sel.includes(c.id)+'">'+esc(c[l].l)+'</button>';
+  if(list[0].g){list.forEach(c=>{if(c.g!==g){html+=(g?'</div>':'')+'<div class="gh">'+GROUPS[c.g][l==='es'?0:1]+'</div><div class="chips">';g=c.g}html+=one(c)});html+='</div>'}
+  else html='<div class="chips">'+list.map(one).join('')+'</div>';
+  if(custom.length)html+='<div class="chips" style="margin-top:10px">'+custom.map((c,i)=>'<button class="chip" data-c="'+i+'" aria-pressed="true">'+esc(c)+'<span class="x" aria-hidden="true">×</span></button>').join('')+'</div>';
+  el.innerHTML=html;
+  el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;
+    if(b.dataset.id){const id=b.dataset.id,a=S[key];const i=a.indexOf(id);i<0?a.push(id):a.splice(i,1)}
+    else S[ckey].splice(+b.dataset.c,1);
+    save();chips(el,list,S[key],S[ckey],key,ckey)};
+}
+
+function notes(d,t){
+  const n=d.firsts.length,out=[];
+  out.push('<p class="big">'+n+'</p><p>'+esc(t.nFirst(n))+' '+esc(t.cnt(n))+'</p>');
+  d.firsts.slice(0,3).forEach(f=>out.push('<p><strong>'+esc(f.p)+'.</strong> '+esc(f.n)+'</p>'));
+  out.push('<h3>'+t.pressT+'</h3><p>'+esc(d.said?t.pressY(d.who||t.someone):d.who?t.pressW(d.who):t.pressNote)+'</p>');
+  const net=d.crewK.includes(1)||S.cc.length>0,rest=d.crewK.includes(2);
+  out.push('<h3>'+t.crewT+'</h3><p>'+esc(!d.hasCrew?t.crewNone:[net?t.crewNet:'',rest?t.crewRest:'',!net&&!rest?t.crewBase:''].filter(Boolean).join(' '))+'</p>');
+  out.push('<h3>'+t.hideT+'</h3><p>'+esc(t.hideP)+'</p>');
+  return out.join('');
+}
+
+function render(){
+  const t=L();
+  document.documentElement.lang=S.lang;
+  $('l-es').setAttribute('aria-pressed',S.lang==='es');$('l-en').setAttribute('aria-pressed',S.lang==='en');
+  document.querySelectorAll('[data-i]').forEach(e=>{const v=t[e.dataset.i];if(typeof v==='string')e.innerHTML=v});
+  document.querySelectorAll('[data-step]').forEach(e=>e.textContent=t.step.replace('{n}',e.dataset.step));
+  $('o-first').placeholder=t.otherFirst;$('o-crew').placeholder=t.otherCrew;$('who').placeholder=t.whoPh;$('said').placeholder=t.saidPh;
+  $('name').value=S.name;$('who').value=S.who;$('said').value=S.said;
+  $('sample').dataset.l=t.sample;$('sample').innerHTML=wrapPoster(posterHTML(sampleData(),t));tilt($('sample'));
+  chips($('c-first'),FIRST,S.first,S.cf,'first','cf');
+  chips($('c-crew'),CREW,S.crew,S.cc,'crew','cc');
+  for(let i=0;i<5;i++)$('s'+i).hidden=S.step!==i;
+  if(S.step===4){const d=data();$('final').innerHTML=wrapPoster(posterHTML(d,t),passHTML(d,t))+'<p class="flipnote">'+t.flipNote+'</p>';tilt($('final'));$('final').querySelector('.card').onclick=e=>e.currentTarget.classList.toggle('flipped');$('hello').innerHTML=t.hello(esc(d.name));$('notes').innerHTML=notes(d,t)}
+  $('toast').textContent='';
+}
+
+function go(n){S.step=n;save();render();window.scrollTo({top:0})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+$('l-es').onclick=()=>{S.lang='es';save();render()};
+$('l-en').onclick=()=>{S.lang='en';save();render()};
+$('name').oninput=e=>{S.name=e.target.value;save()};
+$('who').oninput=e=>{S.who=e.target.value;save()};
+$('said').oninput=e=>{S.said=e.target.value;save()};
+$('start').onclick=()=>go(1);
+$('flip').onclick=()=>{const c=document.querySelector('#final .card');if(c)c.classList.toggle('flipped')};
+$('skip2').onclick=()=>{S.who='';S.said='';go(3)};
+$('restart').onclick=()=>{const l=S.lang;S=blank();S.lang=l;go(0)};
+const addC=(inp,key,el,list,sk)=>{const v=$(inp).value.trim();if(!v)return;S[key].push(v);$(inp).value='';save();chips($(el),list,S[sk],S[key],sk,key)};
+$('a-first').onclick=()=>addC('o-first','cf','c-first',FIRST,'first');
+$('a-crew').onclick=()=>addC('o-crew','cc','c-crew',CREW,'crew');
+$('o-first').onkeydown=e=>{if(e.key==='Enter')$('a-first').click()};
+$('o-crew').onkeydown=e=>{if(e.key==='Enter')$('a-crew').click()};
+
+function wrap(x,text,w,max){const words=String(text).split(/\s+/),lines=[];let cur='';
+  for(const wd of words){const tr=cur?cur+' '+wd:wd;if(x.measureText(tr).width>w&&cur){lines.push(cur);cur=wd}else cur=tr}
+  if(cur)lines.push(cur);
+  if(lines.length>max){lines.length=max;lines[max-1]=lines[max-1].replace(/\s*\S*$/,'')+'…'}
+  return lines}
+
+const INK='#1b1420',RED='#FF4D3D',PAPER='#f3ecdf';
+function texture(x){
+  let s=20261;const r=()=>(s=s*16807%2147483647)/2147483647;
+  x.fillStyle=RED;
+  for(let gy=0;gy<760;gy+=22)for(let gx=1080;gx>300;gx-=22){const d=Math.hypot(1080-gx,gy)/780;if(d<1){x.globalAlpha=.6*(1-d);x.beginPath();x.arc(gx,gy,3.2*(1-d*.6),0,7);x.fill()}}
+  x.globalAlpha=1;x.fillStyle='#5a4636';
+  for(let i=0;i<9000;i++){x.globalAlpha=r()*.08;x.fillRect(r()*1080,r()*1920,1.6,1.6)}
+  x.globalAlpha=1;
+  const crease=(x0,y0,x1,y1,v)=>{const g=v?x.createLinearGradient(x0-6,0,x0+6,0):x.createLinearGradient(0,y0-6,0,y0+6);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.45,'rgba(70,45,30,.13)');g.addColorStop(.55,'rgba(255,255,255,.7)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;v?x.fillRect(x0-6,0,12,1920):x.fillRect(0,y0-6,1080,12)};
+  crease(540,0,540,1920,1);crease(0,640,1080,640,0);crease(0,1280,1080,1280,0);
+}
+function paint(x,d,t,k){
+  const W=1080,M=84,TW=W-2*M,F=(s,w)=>x.font=(w||'')+' '+Math.round(s*k)+'px "DM Sans"';
+  x.fillStyle=PAPER;x.fillRect(0,0,W,1920);texture(x);
+  x.strokeStyle='rgba(27,20,32,.35)';x.lineWidth=2;x.strokeRect(24,24,W-48,1872);
+  x.fillStyle=RED;x.textBaseline='alphabetic';x.font='60px Anton';x.fillText(t.tour,M,124);
+  x.fillStyle=INK;
+  const nm=(d.name||t.you).toUpperCase();let fs=280;x.font=fs+'px Anton';while(x.measureText(nm).width>TW&&fs>90){fs-=8;x.font=fs+'px Anton'}
+  let y=140+fs*1.02;x.fillText(nm,M,y);
+  x.fillStyle=RED;x.font=Math.round(110*Math.min(k,1))+'px Anton';y+=125*Math.min(k,1);x.fillText(t.claim.toUpperCase(),M,y);
+  const cw=x.measureText(t.claim.toUpperCase()).width;
+  x.font='64px Anton';const sw=x.measureText(t.sold).width+40,want=M+cw+40+sw/2,fits=want<=W-sw/2-40;
+  x.save();x.translate(fits?want:W-sw/2-60,fits?y-50*Math.min(k,1):92);x.rotate(-.2);x.strokeStyle=RED;x.lineWidth=8;
+  x.strokeRect(-sw/2,-48,sw,96);x.textAlign='center';x.textBaseline='middle';x.fillText(t.sold,0,4);x.restore();
+  x.textAlign='left';x.textBaseline='alphabetic';x.fillStyle=INK;
+  const head=s=>{y+=60*k;x.fillStyle=INK;x.fillRect(M,y,TW,4);y+=62*k;x.font=Math.round(52*k)+'px Anton';x.fillText(s.toUpperCase(),M,y)};
+  if(d.firsts.length){head(t.firsts);F(46,'700');
+    const list=d.firsts.slice(0,6).map(f=>f.p);if(d.firsts.length>6)list.push(t.more(d.firsts.length-6));
+    list.forEach(s=>{wrap(x,s,TW-66*k,2).forEach((ln,i)=>{y+=60*k;if(i===0){x.fillStyle=RED;x.fillText('★',M,y);x.fillStyle=INK}x.fillText(ln,M+66*k,y)})})}
+  head(t.press);
+  if(d.said){F(44,'italic');wrap(x,'«'+d.said+'»',TW,4).forEach(ln=>{y+=58*k;x.fillText(ln,M,y)});if(d.who){F(38,'700');y+=56*k;x.fillText('— '+d.who,M,y)}}
+  else{F(44,'italic');wrap(x,d.who?t.pressW(d.who):t.pressN,TW,3).forEach(ln=>{y+=58*k;x.fillText(ln,M,y)})}
+  if(d.hasCrew){head(t.crew);F(42,'600');wrap(x,d.crew.join(' · '),TW,3).forEach(ln=>{y+=56*k;x.fillText(ln,M,y)})}
+  x.fillStyle='#7a6f66';x.font='24px "DM Sans"';x.fillText(t.foot,M,1856);
+  return y;
+}
+
+async function png(){
+  const d=data(),t=L();
+  try{await Promise.all(['60px Anton','700 46px "DM Sans"','italic 44px "DM Sans"','600 42px "DM Sans"','24px "DM Sans"'].map(f=>document.fonts.load(f)))}catch(e){}
+  const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
+  let k=1.2;while(k>.62&&paint(x,d,t,k)>1780)k-=.05;
+  paint(x,d,t,k);
+  return new Promise(r=>c.toBlob(r,'image/png'));
+}
+
+function overlay(html,txt){$('ovc').innerHTML=html;$('ovt').textContent=txt;$('ov').classList.add('on');$('ovx').focus()}
+$('ovx').onclick=()=>{$('ov').classList.remove('on');$('ovc').innerHTML=''};
+$('save').onclick=async()=>{
+  const t=L();$('toast').textContent=t.making;
+  const blob=await png();if(!blob){$('toast').textContent='';return}
+  const fn=(S.lang==='es'?'mi-gira-2026':'my-2026-tour')+'.png';
+  if(DL){try{await DL.save({filename:fn,data:blob});$('toast').textContent=t.saved;return}catch(e){if(e&&e.code==='declined'){$('toast').textContent='';return}}}
+  try{const f=new File([blob],fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});$('toast').textContent='';return}}catch(e){}
+  const url=URL.createObjectURL(blob);
+  if(!window.claude){try{const a=document.createElement('a');a.href=url;a.download=fn;document.body.appendChild(a);a.click();a.remove();$('toast').textContent=t.saved;return}catch(e){}}
+  $('toast').textContent='';
+  overlay('<img alt="" src="'+url+'">',t.ovImg);
+};
+function plain(){const d=data(),t=L();
+  return [t.copyHead(d.name),'',t.firsts+': '+(d.firsts.map(f=>f.p).join(', ')||'—'),d.said?'«'+d.said+'»'+(d.who?' — '+d.who:''):'',d.hasCrew?t.crew+': '+d.crew.join(', '):'','',t.copyFoot].filter((s,i,a)=>s!==''||a[i-1]!=='').join('\n')}
+$('copy').onclick=async()=>{const t=L(),txt=plain();
+  try{await navigator.clipboard.writeText(txt);$('toast').textContent=t.copied}
+  catch(e){overlay('<textarea readonly>'+esc(txt)+'</textarea>',t.ovTxt)}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('ovx').click()});
+render();
+}
+</script>
+</body>
+</html>
