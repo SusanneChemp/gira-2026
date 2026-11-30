@@ -116,6 +116,21 @@ textarea{min-height:96px;resize:vertical}
 .notes h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;margin:26px 0 8px;color:#ffaa46;text-transform:uppercase}
 .notes p{margin:0 0 10px;color:#ebe3ee}
 .notes .big{font-family:Anton,Impact,sans-serif;font-size:clamp(44px,6vw,64px);color:var(--ink);line-height:1;margin:22px 0 4px}
+.proof{font-size:19px;font-weight:700;color:#ffaa46;margin:10px 0 0}
+.reveal{position:fixed;inset:0;z-index:8;background:radial-gradient(ellipse at 50% 110%,#3a1530,#0b0610 65%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;cursor:pointer;animation:rvout .5s 3.3s forwards}
+@keyframes rvout{to{opacity:0}}
+.beam{position:absolute;bottom:-5%;width:46vw;height:130vh;transform-origin:50% 100%;clip-path:polygon(46% 100%,54% 100%,100% 0,0 0);animation:sweep 1.4s ease-in-out infinite alternate}
+.beam.a{left:2vw;background:linear-gradient(to top,rgba(255,170,70,.5),transparent 75%)}
+.beam.b{right:2vw;background:linear-gradient(to top,rgba(255,77,140,.45),transparent 75%);animation-direction:alternate-reverse}
+@keyframes sweep{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.rv{position:relative;margin:0;opacity:0;animation:rvin .5s cubic-bezier(.2,1.4,.4,1) forwards}
+.rv1{font-size:clamp(20px,4vw,30px);color:#e7dfe9;animation-delay:.2s}
+.rv2{font-size:clamp(20px,4vw,30px);color:#e7dfe9;animation-delay:1s}
+.rv3{font-family:Anton,Impact,sans-serif;font-size:clamp(56px,13vw,150px);line-height:1;color:var(--paper);text-transform:uppercase;text-shadow:0 0 40px rgba(255,77,61,.7);animation-delay:1.7s;padding:0 16px;overflow-wrap:anywhere}
+@keyframes rvin{from{opacity:0;transform:scale(.6) translateY(20px)}to{opacity:1;transform:none}}
+.crowd{position:absolute;left:0;right:0;bottom:0;width:100%;height:32vh}
+.crowd .up{animation:cheer .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes cheer{to{transform:translateY(-10px)}}
 .toast{min-height:22px;font-size:14px;color:#ffaa46;margin-top:8px}
 .ov{position:fixed;inset:0;background:rgba(10,5,14,.88);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
 .ov.on{display:flex}
@@ -141,7 +156,7 @@ textarea{min-height:96px;resize:vertical}
   <div class="intro">
     <div>
       <h1 data-i="introTitle">2026: lo has <em>petado</em>.</h1>
-      <p class="lead" data-i="introLead">Tres preguntas, un par de minutos. Al final te espera el cartel de tu gira 2026. Porque este año fue una gira, aunque a ratos pareciera una montaña rusa.</p>
+      <p class="lead" data-i="introLead">Tres preguntas, dos minutos y la prueba de que este año has sido una rockstar. Al final te espera el cartel de tu gira 2026.</p>
       <label for="name" data-i="nameLabel">¿Cómo te llamas? (opcional)</label>
       <input type="text" id="name" maxlength="18" autocomplete="given-name">
       <div class="row"><button class="go" id="start" data-i="start">Empezar</button></div>
@@ -202,6 +217,7 @@ textarea{min-height:96px;resize:vertical}
 </section>
 </main>
 
+<div class="reveal" id="reveal" hidden><div class="beam a"></div><div class="beam b"></div><p class="rv rv1" id="rv1"></p><p class="rv rv2" id="rv2"></p><p class="rv rv3" id="rv3"></p><svg class="crowd" id="crowd" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true">
   <div class="ovb">
     <div id="ovc"></div>
@@ -213,24 +229,24 @@ textarea{min-height:96px;resize:vertical}
 <script>
 {
 const T={
-es:{introTitle:'2026: lo has <em>petado</em>.',introLead:'Tres preguntas, un par de minutos. Al final te espera el cartel de tu gira 2026. Porque este año fue una gira, aunque a ratos pareciera una montaña rusa.',nameLabel:'¿Cómo te llamas? (opcional)',start:'Empezar',privacy:'Tus respuestas se quedan en tu móvil. No se guarda ni se envía nada a nadie.',gift:'Un regalo de Navidad de Susanne Drews, Educadora de IA.',step:'Pregunta {n} de 3',q1:'¿Qué hiciste este año por <em>primera vez</em>?',q1h:'Marca todo lo que encaje. Lo pequeño también cuenta.',otherFirst:'Otra primera vez…',add:'Añadir',back:'Atrás',next:'Siguiente',q2:'¿A quién <em>ayudaste</em> a entender algo o a atreverse?',q2h:'Piensa en una persona concreta y en algo que te dijo.',whoL:'¿Quién?',whoPh:'Ana, una clienta',saidL:'¿Qué te dijo, o qué cambió gracias a ti?',saidPh:'Por fin entiendo mis números.',skip2:'Ahora no se me ocurre nadie',q3:'Cuando todo se tambalea, ¿qué te <em>sostiene</em>?',q3h:'Tu crew de gira. Marca todo lo que te ayuda.',otherCrew:'Otra cosa…',finish:'Ver mi cartel',save:'Guardar cartel',copy:'Copiar texto',edit:'Cambiar respuestas',restart:'Empezar de nuevo',close:'Cerrar',sample:'Ejemplo',
-hello:n=>n?n+', lo has <em>petado</em>.':'Lo has <em>petado</em>.',tour:'GIRA 2026',claim:'lo ha petado',firsts:'Primeras veces',press:'La crítica',crew:'Crew',sold:'AGOTADO',you:'TÚ',foot:'Un regalo de Susanne Drews · susannedrews.com',more:n=>'y '+n+' más',
+es:{introTitle:'2026: lo has <em>petado</em>.',introLead:'Tres preguntas, dos minutos y la prueba de que este año has sido una rockstar. Al final te espera el cartel de tu gira 2026.',nameLabel:'¿Cómo te llamas? (opcional)',start:'Empezar',privacy:'Tus respuestas se quedan en tu móvil. No se guarda ni se envía nada a nadie.',gift:'Un regalo de Navidad de Susanne Drews, Educadora de IA.',step:'Pregunta {n} de 3',q1:'¿Qué hiciste este año por <em>primera vez</em>?',q1h:'Marca todo lo que encaje. Lo pequeño también cuenta.',otherFirst:'Otra primera vez…',add:'Añadir',back:'Atrás',next:'Siguiente',q2:'¿A quién <em>ayudaste</em> a entender algo o a atreverse?',q2h:'Piensa en una persona concreta y en algo que te dijo.',whoL:'¿Quién?',whoPh:'Ana, una clienta',saidL:'¿Qué te dijo, o qué cambió gracias a ti?',saidPh:'Por fin entiendo mis números.',skip2:'Ahora no se me ocurre nadie',q3:'Cuando todo se tambalea, ¿qué te <em>sostiene</em>?',q3h:'Tu crew de gira. Marca todo lo que te ayuda.',otherCrew:'Otra cosa…',finish:'Ver mi cartel',save:'Guardar cartel',copy:'Copiar texto',edit:'Cambiar respuestas',restart:'Empezar de nuevo',close:'Cerrar',sample:'Ejemplo',
+hello:n=>n?n+', eres una <em>rockstar</em>.':'Eres una <em>rockstar</em>.',proof:'Lo has petado. Aquí están las pruebas.',rv1:'Señoras y señores…',rv2:'Con todos ustedes…',rv3:n=>n?'¡'+n+'!':'¡La rockstar del año!',tour:'ROCKSTAR · GIRA 2026',claim:'lo ha petado',firsts:'Primeras veces',press:'El público dice',crew:'Crew',sold:'AGOTADO',you:'TÚ',foot:'Un regalo de Susanne Drews · susannedrews.com',more:n=>'y '+n+' más',
 nFirst:n=>n===1?'primera vez en un año.':'primeras veces en un año.',
-cnt:n=>n>=5?'Esto no fue un año, fue una gira en toda regla.':n>=2?'Cada una te sacó de tu zona cómoda, y volviste con algo nuevo.':n===1?'Basta una primera vez para cambiar el rumbo.':'Este año tocaba aguantar y seguir adelante. Eso también es una gira, y de las duras.',
+cnt:n=>n>=5?'Esto no fue un año, fue una gira mundial con todas las entradas vendidas.':n>=2?'Cada una te sacó de tu zona cómoda, y volviste con algo nuevo.':n===1?'Basta una primera vez para cambiar el rumbo.':'Este año tocaba aguantar y seguir adelante. Eso también es una gira, y de las duras.',
 custom:'Esta la has añadido tú. Seguro que tiene historia.',
-pressT:'La crítica',pressY:w=>'Hay gente a la que le va mejor porque se cruzó contigo. '+w+' es una de ellas.',someone:'Esa persona',pressW:w=>'Gracias a ti, '+w+' dio un paso. Eso no sale en ninguna factura, pero cuenta.',pressN:'Seguro que alguien habla bien de ti cuando no estás.',pressNote:'Puede que hoy no se te ocurra nadie. Apuesta a que alguien sí se acuerda de ti.',
+pressT:'El público dice',pressY:w=>'Hay gente a la que le va mejor porque se cruzó contigo. '+w+' es una de ellas.',someone:'Esa persona',pressW:w=>'Gracias a ti, '+w+' dio un paso. Eso no sale en ninguna factura, pero cuenta.',pressN:'Seguro que alguien habla bien de ti cuando no estás.',pressNote:'Puede que hoy no se te ocurra nadie. Apuesta a que alguien sí se acuerda de ti.',
 crewT:'Tu crew',crewNet:'No lo haces sola, y eso es parte de tu fuerza.',crewRest:'Y sí, parar también es parte de la gira. Sin descanso no hay segundo concierto.',crewBase:'Saber qué te sostiene es medio camino andado.',crewNone:'Este año has tirado mucho de ti misma. En 2027, déjate ayudar un poco más.',
-hideT:'Por qué no deberías esconderte',hideP:'Porque todo esto pasó de verdad, aunque no lo hayas publicado. Porque alguien ahí fuera necesita justo lo que tú sabes. En 2027: menos esconderse y más cartel.',
+hideT:'Por qué una rockstar no se esconde',hideP:'Porque todo esto pasó de verdad, aunque no lo hayas publicado. Porque alguien ahí fuera necesita justo lo que tú sabes. En 2027: menos esconderse y más cartel.',
 pass:'BACKSTAGE · ACCESO TOTAL',valid:'Válido para toda la gira 2027',passLine:'Para los días en que dudes de ti: dale la vuelta y vuelve a mirar el cartel.',flip:'Darle la vuelta',flipNote:'Toca el cartel para darle la vuelta.',saved:'Guardado.',copied:'Texto copiado.',ovImg:'Mantén pulsada la imagen para guardarla, o haz una captura de pantalla.',ovTxt:'Copia el texto desde aquí.',making:'Imprimiendo tu cartel…',
 copyHead:n=>(n?n+' · ':'')+'Mi gira 2026',copyFoot:'Hecho con el regalo de Navidad de Susanne Drews, Educadora de IA.'},
-en:{introTitle:'2026: you <em>rocked</em> it.',introLead:'Three questions, a couple of minutes. At the end you get the poster of your 2026 tour. Because this year was a tour, even when it felt like a rollercoaster.',nameLabel:'Your first name (optional)',start:'Let’s go',privacy:'Your answers stay on your device. Nothing is stored or sent anywhere.',gift:'A Christmas gift from Susanne Drews, AI Educator.',step:'Question {n} of 3',q1:'What did you do for the <em>first time</em> this year?',q1h:'Tick everything that fits. Small things count too.',otherFirst:'Another first…',add:'Add',back:'Back',next:'Next',q2:'Who did you <em>help</em> understand something, or dare to try?',q2h:'Think of one person and something they told you.',whoL:'Who?',whoPh:'Ana, a client',saidL:'What did they say, or what changed thanks to you?',saidPh:'I finally understand my numbers.',skip2:'No one comes to mind right now',q3:'When everything wobbles, what keeps you <em>going</em>?',q3h:'Your tour crew. Tick everything that helps.',otherCrew:'Something else…',finish:'Show my poster',save:'Save poster',copy:'Copy text',edit:'Edit answers',restart:'Start over',close:'Close',sample:'Example',
-hello:n=>n?n+', you <em>rocked</em> it.':'You <em>rocked</em> it.',tour:'WORLD TOUR 2026',claim:'rocked it',firsts:'First times ever',press:'The reviews',crew:'Crew',sold:'SOLD OUT',you:'YOU',foot:'A gift from Susanne Drews · susannedrews.com',more:n=>'and '+n+' more',
+en:{introTitle:'2026: you <em>rocked</em> it.',introLead:'Three questions, two minutes, and proof that you were a rockstar this year. At the end you get the poster of your 2026 tour.',nameLabel:'Your first name (optional)',start:'Let’s go',privacy:'Your answers stay on your device. Nothing is stored or sent anywhere.',gift:'A Christmas gift from Susanne Drews, AI Educator.',step:'Question {n} of 3',q1:'What did you do for the <em>first time</em> this year?',q1h:'Tick everything that fits. Small things count too.',otherFirst:'Another first…',add:'Add',back:'Back',next:'Next',q2:'Who did you <em>help</em> understand something, or dare to try?',q2h:'Think of one person and something they told you.',whoL:'Who?',whoPh:'Ana, a client',saidL:'What did they say, or what changed thanks to you?',saidPh:'I finally understand my numbers.',skip2:'No one comes to mind right now',q3:'When everything wobbles, what keeps you <em>going</em>?',q3h:'Your tour crew. Tick everything that helps.',otherCrew:'Something else…',finish:'Show my poster',save:'Save poster',copy:'Copy text',edit:'Edit answers',restart:'Start over',close:'Close',sample:'Example',
+hello:n=>n?n+', you’re a <em>rockstar</em>.':'You’re a <em>rockstar</em>.',proof:'You rocked it. Here’s the proof.',rv1:'Ladies and gentlemen…',rv2:'Please welcome…',rv3:n=>n?n+'!':'The rockstar of the year!',tour:'ROCKSTAR · WORLD TOUR 2026',claim:'rocked it',firsts:'First times ever',press:'The crowd says',crew:'Crew',sold:'SOLD OUT',you:'YOU',foot:'A gift from Susanne Drews · susannedrews.com',more:n=>'and '+n+' more',
 nFirst:n=>n===1?'first time in one year.':'first times in one year.',
-cnt:n=>n>=5?'That wasn’t a year, that was a full-blown tour.':n>=2?'Each one pulled you out of your comfort zone, and you came back with something new.':n===1?'One first time is enough to change direction.':'This year was about holding on and keeping going. That’s a tour too, and a tough one.',
+cnt:n=>n>=5?'That wasn’t a year, that was a sold-out world tour.':n>=2?'Each one pulled you out of your comfort zone, and you came back with something new.':n===1?'One first time is enough to change direction.':'This year was about holding on and keeping going. That’s a tour too, and a tough one.',
 custom:'You added this one yourself. Bet there’s a story behind it.',
-pressT:'The reviews',pressY:w=>'Some people are doing better because they crossed paths with you. '+w+' is one of them.',someone:'That person',pressW:w=>'Thanks to you, '+w+' took a step forward. It won’t show up on an invoice, but it counts.',pressN:'Someone is saying good things about you right now.',pressNote:'Maybe no one comes to mind today. Odds are someone remembers you.',
+pressT:'The crowd says',pressY:w=>'Some people are doing better because they crossed paths with you. '+w+' is one of them.',someone:'That person',pressW:w=>'Thanks to you, '+w+' took a step forward. It won’t show up on an invoice, but it counts.',pressN:'Someone is saying good things about you right now.',pressNote:'Maybe no one comes to mind today. Odds are someone remembers you.',
 crewT:'Your crew',crewNet:'You’re not doing this alone, and that’s part of your strength.',crewRest:'And yes, stopping is part of the tour too. No rest, no second show.',crewBase:'Knowing what holds you up is half the battle.',crewNone:'You carried a lot by yourself this year. In 2027, let people help a little more.',
-hideT:'Why you shouldn’t hide',hideP:'Because all of this really happened, even if you never posted about it. Because someone out there needs exactly what you know. In 2027: less hiding, more poster.',
+hideT:'Why rockstars don’t hide',hideP:'Because all of this really happened, even if you never posted about it. Because someone out there needs exactly what you know. In 2027: less hiding, more poster.',
 pass:'BACKSTAGE · ALL ACCESS',valid:'Valid for the whole 2027 tour',passLine:'For the days you doubt yourself: flip it over and look at the poster again.',flip:'Flip it',flipNote:'Tap the poster to flip it.',saved:'Saved.',copied:'Text copied.',ovImg:'Press and hold the image to save it, or take a screenshot.',ovTxt:'Copy the text from here.',making:'Printing your poster…',
 copyHead:n=>(n?n+' · ':'')+'My 2026 tour',copyFoot:'Made with a Christmas gift from Susanne Drews, AI Educator.'}};
 
@@ -361,12 +377,27 @@ function render(){
   chips($('c-first'),FIRST,S.first,S.cf,'first','cf');
   chips($('c-crew'),CREW,S.crew,S.cc,'crew','cc');
   for(let i=0;i<5;i++)$('s'+i).hidden=S.step!==i;
-  if(S.step===4){const d=data();$('final').innerHTML=wrapPoster(posterHTML(d,t),passHTML(d,t))+'<p class="flipnote">'+t.flipNote+'</p>';tilt($('final'));$('final').querySelector('.card').onclick=e=>e.currentTarget.classList.toggle('flipped');$('hello').innerHTML=t.hello(esc(d.name));$('notes').innerHTML=notes(d,t)}
+  if(S.step===4){const d=data();$('final').innerHTML=wrapPoster(posterHTML(d,t),passHTML(d,t))+'<p class="flipnote">'+t.flipNote+'</p>';tilt($('final'));$('final').querySelector('.card').onclick=e=>e.currentTarget.classList.toggle('flipped');$('hello').innerHTML=t.hello(esc(d.name));$('notes').innerHTML='<p class="proof">'+t.proof+'</p>'+notes(d,t)}
   $('toast').textContent='';
 }
 
 function go(n){S.step=n;save();render();window.scrollTo({top:0})}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+function crowd(){let r=7,out='';const R=()=>(r=r*16807%2147483647)/2147483647;
+  for(let i=0;i<46;i++){const x=i*27+R()*14,h=170+R()*70,y=300-h+60,c=i%3?'#07040a':'#120a18';
+    out+='<g'+(R()<.5?' class="up" style="animation-delay:'+(R()*.5).toFixed(2)+'s"':'')+' fill="'+c+'"><circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="17"/><rect x="'+(x-22).toFixed(0)+'" y="'+(y+14).toFixed(0)+'" width="44" height="200" rx="18"/>'+
+    (R()<.6?'<rect x="'+(x+10).toFixed(0)+'" y="'+(y-70).toFixed(0)+'" width="9" height="80" rx="4" transform="rotate('+(10+R()*20).toFixed(0)+' '+(x+14).toFixed(0)+' '+(y+8).toFixed(0)+')"/>'+(R()<.4?'<circle cx="'+(x+30).toFixed(0)+'" cy="'+(y-62).toFixed(0)+'" r="4" fill="#ffd27a"/>':''):'')+'</g>'}
+  return out}
+let revT=0;
+function showReveal(){
+  const t=L(),d=data();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){go(4);return}
+  $('rv1').textContent=t.rv1;$('rv2').textContent=t.rv2;$('rv3').textContent=t.rv3(d.name);$('crowd').innerHTML=crowd();
+  const r=$('reveal');r.hidden=false;r.style.animation='none';void r.offsetWidth;r.style.animation='';
+  r.querySelectorAll('.rv').forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation=''});
+  const end=()=>{clearTimeout(revT);r.hidden=true;go(4)};
+  revT=setTimeout(end,3800);r.onclick=end;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const n=+b.dataset.go;if(n===4&&S.step===3)showReveal();else go(n)});
 $('l-es').onclick=()=>{S.lang='es';save();render()};
 $('l-en').onclick=()=>{S.lang='en';save();render()};
 $('name').oninput=e=>{S.name=e.target.value;save()};
